@@ -99,6 +99,24 @@ then Log In 81, colour-scheme toggle 41, search 41, hamburger 41.
 
 ## Rentman Labs
 
+### Finding it
+
+Labs is excluded from the homepage grid, so a block in the right rail carries
+it instead (`components/rentman-labs-list.gjs`, listed under Events).
+
+- **The right rail is HOMEPAGE ONLY.** Verified: present on `/`, absent on a
+  topic page and absent on `/c/announcements`. It is not a site-wide surface,
+  so this block has the same reach as the homepage grid, no more.
+- **The LEFT sidebar renders zero sections when logged out**, at 1024 and at
+  1440, and will not open. It is a members-only surface. If Labs ever needs to
+  reach anonymous visitors on pages other than the homepage, neither the rail
+  nor the sidebar does that — nothing currently does.
+- The block lists SUB-categories, read live from `site.categories`, so a new
+  beta appears without a theme update. It renders nothing when there are none.
+- Rejected on the way here: a ninth grid tile (ragged third row), a full-width
+  band under the grid (works, more prominent, but same homepage-only reach),
+  and a left-sidebar section (members only).
+
 A section for beta programmes, each living in a sub-category.
 
 - **It does not belong in the homepage grid.** Add `rentman-labs` to the

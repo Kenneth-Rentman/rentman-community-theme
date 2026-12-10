@@ -44,3 +44,11 @@ events_block_limit:
   default: 5
   min: 1
   max: 10
+
+labs_category:
+  type: string
+  default: "rentman-labs"
+
+labs_block_lead:
+  type: string
+  default: "Try new features before they ship."

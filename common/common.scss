@@ -901,6 +901,96 @@ body.navigation-topics {
 }
 
 // ---------------------------------------------------------------------------
+// Block — Rentman Labs
+//
+// Beta programmes are sub-categories of one parent, and that parent is kept
+// out of the homepage grid on purpose: nine tiles make a ragged third row.
+// This block is what replaces that tile. It names the PROGRAMMES rather than
+// the container, because "AI Assistant Beta" is what someone wants to click
+// and "Rentman Labs" is only the shelf it sits on.
+//
+// Deliberately matches .rm-events rather than introducing a card. The rail
+// reads as a plain column -- see the leaderboard note above for why a bordered
+// box competes with the topic list beside it -- and two sibling blocks that
+// style themselves differently would undo that.
+//
+// The orange full stop is the whole of the accent. A beta section wants to
+// stand out and the obvious lever is a coloured surface, which has been tried
+// and rejected four times on this theme: static orange on a surface competes
+// with the black rather than balancing it. The stop is the established motif,
+// shared with "Events." and "Leaderboard.", and costs nothing.
+// ---------------------------------------------------------------------------
+
+.rm-labs {
+  margin: 0 0 24px;
+
+  &__title {
+    font-family: var(--rentman-font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--rentman-ink);
+    margin: 0 0 8px;
+
+    &::after {
+      content: ".";
+      color: var(--rentman-orange);
+    }
+  }
+
+  // Labs needs a line of explanation where Events does not: "Events" is self
+  // evident and "Rentman Labs" is not.
+  &__lead {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--rentman-muted-text);
+    margin: 0 0 10px;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item + &__item {
+    border-top: 1px solid var(--rentman-hairline);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 0;
+    color: var(--rentman-ink);
+    font-size: 14px;
+    line-height: 1.3;
+
+    &:hover .rm-labs__name {
+      color: var(--rentman-orange);
+    }
+  }
+
+  // Quiet by default: the programme name is what people scan for. The icon is
+  // the same sprite symbol the category carries everywhere else.
+  &__ic {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    color: var(--rentman-muted-text);
+
+    .d-icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__name {
+    font-weight: 500;
+  }
+}
+
+
+// ---------------------------------------------------------------------------
 // Discovery right rail — leaderboard
 //
 // Restyles discourse-gamification's `minimal-gamification-leaderboard`, which
@@ -1404,8 +1494,9 @@ body.navigation-topics {
 }
 
 // Mobile mount, above the topic list. Full width and a rule beneath it, since
-// it no longer has a rail column to sit in.
-.rm-events-mobile {
+// it no longer has a rail column to sit in. Carries BOTH rail blocks, which is
+// why it is not named after either.
+.rm-rail-mobile {
   margin: 0 0 8px;
   padding-bottom: 4px;
   border-bottom: 1px solid var(--rentman-hairline);
@@ -1429,5 +1520,9 @@ body.navigation-topics {
 
   .rm-events__when {
     flex: 0 0 auto;
+  }
+
+  .rm-labs {
+    margin-bottom: 12px;
   }
 }

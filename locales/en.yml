@@ -12,3 +12,5 @@ en:
       hero_secondary_cta_url: "Where the secondary hero button goes."
       category_grid_excluded: "Categories to leave out of the homepage grid. Use the category slug (e.g. staff) or its numeric id. Does not affect the sidebar, the Categories page, or who can read the category — it only hides the tile."
       events_block_limit: "How many upcoming events to list in the right rail. The rail is narrow and sits above the leaderboard, so this is deliberately capped low."
+      labs_category: "The parent category whose sub-categories are listed in the Rentman Labs block. Use the slug (e.g. rentman-labs) or its numeric id. Leave empty to hide the block. New beta programmes appear automatically as soon as their sub-category exists — no theme update needed."
+      labs_block_lead: "One line of explanation under the Rentman Labs heading. Leave empty for no lead line."
