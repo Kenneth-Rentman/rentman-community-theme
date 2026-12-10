@@ -74,19 +74,28 @@ light only on the next navigation.
 
 ## Mobile header logo
 
-The wordmark is 4.9:1 (4501x919). On a phone, logged out, the Log In button
-leaves about 142px for it at 375px and 87px at 320px.
+The wordmark is 4.9:1 (4501x919), so on a phone its height is set by how much
+width the header can spare. The header budget at 375px: 142px for the logo,
+then Log In 81, colour-scheme toggle 41, search 41, hamburger 41.
 
-- **Nothing overlaps.** Core clamps the logo's width via `max-width: 100%` while
-  Discourse holds the height, so the image is squashed, not covered -- measured
-  3.74:1 at 375px, 2.29:1 at 320px, with a 0px gap to the button. The theme now
-  drives the size from the width (`common/common.scss`, `.d-header` block) and
-  holds a 0.75em gap. `!important` is required there; see the comment.
-- **CSS cannot fix the arithmetic.** With the ratio honoured the wordmark is
-  27px tall at 375px and 15px at 320px. The real fix is to set the
-  `mobile_logo` and `mobile_logo_dark` SITE settings (Admin -> Settings ->
-  Branding) to the standalone mark rather than the full lockup. Not yet done.
-- Unlike theme settings, these two ARE findable in the admin settings search.
+- **Nothing ever overlapped.** Core clamps the logo's width via
+  `max-width: 100%` while Discourse holds the height, so the image was
+  squashed, not covered -- 3.74:1 at 375px, 2.29:1 at 320px, 0px gap to the
+  button. Fixed in `common/common.scss` (`.d-header`): size is driven from the
+  width, with a 0.75em gap. `!important` is required there; see the comment.
+- **The colour-scheme toggle is hidden on mobile for logged-OUT users only.**
+  That frees 41px and takes the wordmark to 35px at 375px / 24px at 320px.
+  Signed-in users keep it, because their 41px avatar replaces the 81px Log In
+  button and pays for it; the logo is ~37px in both states, so it does not
+  jump on login. The hamburger has NO colour-scheme option, so logged-out
+  phone visitors follow their device setting -- the site default is Auto, so
+  that still matches. Preferences -> Interface keeps it for signed-in users.
+- **Do NOT set `mobile_logo` / `mobile_logo_dark`.** Tried and rejected: the
+  square mark cropped from the lockup renders as a 38px hard-cornered block of
+  saturated orange among thin line icons, which reads as a swatch, not a logo.
+  Kenneth wants the full lockup on mobile. The two settings must stay empty.
+- Order matters when changing this: merge the CSS to main BEFORE clearing
+  `mobile_logo`, or live briefly shows the squashed wordmark.
 
 ## Rentman Labs
 

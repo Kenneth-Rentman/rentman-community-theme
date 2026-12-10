@@ -265,6 +265,24 @@ textarea,
     .home-logo-wrapper-outlet {
       padding-right: 0.75em;
     }
+
+    // Logged OUT only. The Log In button costs 81px where a signed-in avatar
+    // costs 41, so anonymous visitors are the only ones short of room. Giving
+    // the logo the colour-scheme toggle's 41px slot takes the wordmark from
+    // 27px to 35px at 375px, and from 15px to 24px at 320px.
+    //
+    // Signed-in users keep the toggle -- their avatar already paid for it --
+    // and the logo still lands at ~37px, so it does not visibly jump when
+    // somebody logs in. Desktop is untouched.
+    //
+    // The cost, checked rather than assumed: the hamburger menu carries no
+    // colour-scheme option, so a logged-out phone visitor has no manual
+    // switch and follows their device instead. The site default is Auto, so
+    // that is already what they expect. Preferences -> Interface keeps the
+    // control for anyone signed in.
+    html.anon & .header-color-scheme-toggle {
+      display: none;
+    }
   }
 }
 
