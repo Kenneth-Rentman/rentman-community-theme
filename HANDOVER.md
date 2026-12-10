@@ -72,6 +72,24 @@ light only on the next navigation.
   from the parts. Renders nothing at all when the list is empty or the fetch fails —
   events are scoped to what the user can read, so that is a normal state, not an error.
 
+## Rentman Labs
+
+A section for beta programmes, each living in a sub-category.
+
+- **It does not belong in the homepage grid.** Add `rentman-labs` to the
+  `category_grid_excluded` theme setting — per theme, so set it on BOTH 8 and 12, and
+  check what is already in there rather than overwriting (`staff` may be).
+  Its sub-categories need nothing: the grid filters on `!c.parent_category_id`, so
+  sub-categories have never appeared in it.
+- **Icons come from a pool, not one symbol per programme.** Beta programmes come and
+  go, and a symbol per programme would mean a theme deploy each time one launches. The
+  sprite carries eight generic ones named after the icon rather than a category —
+  `rentman-labs` (beaker), `rentman-sparkles`, `rentman-import`, `rentman-zap`,
+  `rentman-scan`, `rentman-smartphone`, `rentman-plug`, `rentman-lightbulb` — which an
+  admin picks from with no deploy. Extend the pool rather than adding one-offs.
+- Current programmes: **Improved Import Flow** -> `rentman-import`,
+  **AI Assistant Beta** -> `rentman-sparkles`.
+
 ## House rules the styling follows
 
 - **Orange (`#ff5e1d`) is an accent, never text.** 3.06:1 on white — it clears the 3:1
