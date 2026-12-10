@@ -72,6 +72,22 @@ light only on the next navigation.
   from the parts. Renders nothing at all when the list is empty or the fetch fails —
   events are scoped to what the user can read, so that is a normal state, not an error.
 
+## Mobile header logo
+
+The wordmark is 4.9:1 (4501x919). On a phone, logged out, the Log In button
+leaves about 142px for it at 375px and 87px at 320px.
+
+- **Nothing overlaps.** Core clamps the logo's width via `max-width: 100%` while
+  Discourse holds the height, so the image is squashed, not covered -- measured
+  3.74:1 at 375px, 2.29:1 at 320px, with a 0px gap to the button. The theme now
+  drives the size from the width (`common/common.scss`, `.d-header` block) and
+  holds a 0.75em gap. `!important` is required there; see the comment.
+- **CSS cannot fix the arithmetic.** With the ratio honoured the wordmark is
+  27px tall at 375px and 15px at 320px. The real fix is to set the
+  `mobile_logo` and `mobile_logo_dark` SITE settings (Admin -> Settings ->
+  Branding) to the standalone mark rather than the full lockup. Not yet done.
+- Unlike theme settings, these two ARE findable in the admin settings search.
+
 ## Rentman Labs
 
 A section for beta programmes, each living in a sub-category.

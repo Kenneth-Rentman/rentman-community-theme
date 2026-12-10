@@ -236,6 +236,36 @@ textarea,
     width: auto;
     display: block;
   }
+
+  // Mobile, logged out. The wordmark is 4.9:1 and Discourse gives the logo an
+  // explicit height; when the bar runs out of room core's `max-width: 100%`
+  // clamps the WIDTH alone and leaves the height, so the image is SQUASHED
+  // rather than scaled -- measured 3.74:1 at 375px and 2.29:1 at 320px, sat
+  // flush against the Log In button with a 0px gap. That is what reads as the
+  // button covering the logo; nothing actually overlaps.
+  //
+  // Drive the size from the width and cap the height instead, so the ratio
+  // survives, and hold a gap so the lockup never touches the button.
+  //
+  // `!important` is needed: core's height rule outranks `.d-header #site-logo`
+  // (its stylesheet is cross-origin, so the winning selector is not readable
+  // from the page). Without it the height stays 38.4px and the squash remains.
+  //
+  // This removes the distortion but cannot beat the arithmetic -- at 375px the
+  // wordmark lands 27px tall, at 320px only 15px. The real fix is the
+  // `mobile_logo` / `mobile_logo_dark` site settings. See HANDOVER.md.
+  @media (max-width: 767px) {
+    #site-logo {
+      height: auto !important;
+      max-height: var(--d-logo-height, 2.4em);
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .home-logo-wrapper-outlet {
+      padding-right: 0.75em;
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
