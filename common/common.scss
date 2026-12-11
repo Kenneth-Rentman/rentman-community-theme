@@ -989,6 +989,23 @@ body.navigation-topics {
   }
 }
 
+// Whichever rail block renders first carries the topic list's header offset,
+// so its heading shares a baseline with "Topic" — the same alignment the
+// leaderboard sets for itself above, and the reason it was written there.
+//
+// .rm-events has never had this. It did not show, because the block only
+// renders when there are upcoming events and the leaderboard was almost always
+// the rail's first child. Labs renders whenever a beta programme exists, which
+// made a latent misalignment a permanent one.
+//
+// :first-child works because both blocks come from a single connector and so
+// share a parent; see connectors/above-right-sidebar-blocks/rentman-rail-blocks.
+.rm-events:first-child,
+.rm-labs:first-child {
+  padding-top: var(--space-3);
+}
+
+
 
 // ---------------------------------------------------------------------------
 // Discovery right rail — leaderboard
